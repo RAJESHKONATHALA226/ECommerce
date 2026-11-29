@@ -6,8 +6,8 @@ import 'screens/home_screen.dart';
 import 'state/app_scope.dart';
 import 'state/app_state.dart';
 
-class ApnaShopApp extends StatelessWidget {
-  const ApnaShopApp({super.key, required this.state});
+class MYEcommerceApp extends StatelessWidget {
+  const MYEcommerceApp({super.key, required this.state});
 
   final AppState state;
 

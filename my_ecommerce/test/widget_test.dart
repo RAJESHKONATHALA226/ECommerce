@@ -11,7 +11,7 @@ void main() {
     addTearDown(tester.view.reset);
 
     final state = AppState(MemoryStorageService());
-    await tester.pumpWidget(ApnaShopApp(state: state));
+    await tester.pumpWidget(MYEcommerceApp(state: state));
 
     await tester.tap(find.byKey(const ValueKey('add_p1')));
     await tester.pumpAndSettle();
@@ -51,7 +51,7 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(
-      ApnaShopApp(state: AppState(MemoryStorageService())),
+      MYEcommerceApp(state: AppState(MemoryStorageService())),
     );
     expect(find.text('Classic Sneakers'), findsOneWidget);
     expect(find.byTooltip('Cart'), findsOneWidget);
