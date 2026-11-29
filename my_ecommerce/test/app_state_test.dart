@@ -76,25 +76,6 @@ void main() {
     expect(state.orders, isEmpty);
   });
 
-  test('status moves from placed to delivered with age', () {
-    final start = DateTime(2026, 1, 1);
-    final order = Order(
-      id: 'x',
-      items: const [],
-      paymentMethod: PaymentMethod.cod,
-      placedAt: start,
-    );
-    expect(order.statusAt(start), OrderStatus.placed);
-    expect(
-      order.statusAt(start.add(Order.processingAfter)),
-      OrderStatus.processing,
-    );
-    expect(
-      order.statusAt(start.add(Order.deliveredAfter)),
-      OrderStatus.delivered,
-    );
-  });
-
   test('English language choice persists', () async {
     state.setLanguage(AppLanguage.english);
     await Future<void>.delayed(Duration.zero);

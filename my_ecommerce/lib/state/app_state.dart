@@ -136,12 +136,10 @@ class AppState extends ChangeNotifier {
     if (_cart.isEmpty) {
       throw StateError('Cannot place an order with an empty cart.');
     }
-    final now = DateTime.now();
     final order = Order(
-      id: _newOrderId(now),
+      id: _newOrderId(),
       items: List.unmodifiable(cartItems),
       paymentMethod: paymentMethod,
-      placedAt: now,
     );
     _orders.insert(0, order);
     _cart.clear();
@@ -151,14 +149,12 @@ class AppState extends ChangeNotifier {
     return order;
   }
 
-  /// Date plus a random suffix, re-drawn if it matches a stored order.
-  String _newOrderId(DateTime now) {
-    String two(int n) => n.toString().padLeft(2, '0');
-    final date = '${two(now.year % 100)}${two(now.month)}${two(now.day)}';
+  /// Random suffix, re-drawn if it matches a stored order.
+  String _newOrderId() {
     String id;
     do {
       final suffix = _random.nextInt(1000000).toString().padLeft(6, '0');
-      id = 'ORD-$date-$suffix';
+      id = 'ORD-$suffix';
     } while (_orders.any((order) => order.id == id));
     return id;
   }

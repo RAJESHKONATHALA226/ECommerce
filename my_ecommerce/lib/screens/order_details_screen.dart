@@ -18,7 +18,7 @@ class OrderDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = AppScope.of(context).strings;
-    final status = order.statusAt(DateTime.now());
+    const status = OrderStatus.placed;
 
     return Scaffold(
       body: SafeArea(

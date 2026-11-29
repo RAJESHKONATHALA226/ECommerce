@@ -62,11 +62,8 @@ abstract class AppStrings {
   String get statusDelivered;
   String pay(String amount);
   String payment(String method);
-  String deliverTo(String place);
-  String placedOn(String date);
   String totalAmount(String amount);
   String quantityPrice(int quantity, String price);
-  List<String> get months;
   Map<String, String> get categories;
 
   /// Product id -> translated name. Empty for English.
@@ -85,9 +82,6 @@ abstract class AppStrings {
     OrderStatus.processing => statusProcessing,
     OrderStatus.delivered => statusDelivered,
   };
-
-  String date(DateTime value) =>
-      '${value.day} ${months[value.month - 1]} ${value.year}';
 }
 
 class EnglishStrings extends AppStrings {
@@ -182,28 +176,9 @@ class EnglishStrings extends AppStrings {
   @override
   String payment(String method) => 'Payment: $method';
   @override
-  String deliverTo(String place) => 'Deliver to: $place';
-  @override
-  String placedOn(String date) => 'Placed on $date';
-  @override
   String totalAmount(String amount) => 'Total: $amount';
   @override
   String quantityPrice(int quantity, String price) => 'Qty $quantity × $price';
-  @override
-  List<String> get months => const [
-    'Jan',
-    'Feb',
-    'Mar',
-    'Apr',
-    'May',
-    'Jun',
-    'Jul',
-    'Aug',
-    'Sep',
-    'Oct',
-    'Nov',
-    'Dec',
-  ];
   @override
   Map<String, String> get categories => const {
     'All': 'All',

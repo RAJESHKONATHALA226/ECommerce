@@ -24,8 +24,6 @@ class _MyOrdersScreenState extends State<MyOrdersScreen> {
     final state = AppScope.of(context);
     final strings = state.strings;
     final orders = state.orders;
-    final now = DateTime.now();
-
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -44,7 +42,7 @@ class _MyOrdersScreenState extends State<MyOrdersScreen> {
                       itemBuilder: (_, index) => _OrderCard(
                         key: ValueKey(orders[index].id),
                         order: orders[index],
-                        status: orders[index].statusAt(now),
+                        status: OrderStatus.placed,
                       ),
                     ),
             ),
