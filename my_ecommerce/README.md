@@ -47,6 +47,5 @@ flutter run
 The application provides Cash on Delivery (COD) as a mandatory payment option.
 UPI payment is optional and simulated.
 No real payment gateway is integrated.
-# 8. Project Objective
-The objective of this project is to demonstrate Flutter mobile application development, UI design, state management, shopping cart functionality, checkout logic, and order management.
+
 
