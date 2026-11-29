@@ -9,5 +9,5 @@ class MYEcommerceApp extends StatelessWidget {
   final AppState state;
 
   @override
-  Widget build(BuildContext context) => ApnaShopApp(state: state);
+  Widget build(BuildContext context) => MYEcommerceApp(state: state);
 }
