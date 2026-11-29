@@ -1,9 +1,9 @@
-import 'package:apna_shop/core/formatters.dart';
-import 'package:apna_shop/data/products.dart';
-import 'package:apna_shop/l10n/app_strings.dart';
-import 'package:apna_shop/models/order.dart';
-import 'package:apna_shop/services/storage_service.dart';
-import 'package:apna_shop/state/app_state.dart';
+import 'package:myecommerceapp/core/formatters.dart';
+import 'package:myecommerceapp/data/products.dart';
+import 'package:myecommerceapp/l10n/app_strings.dart';
+import 'package:myecommerceapp/models/order.dart';
+import 'package:myecommerceapp/services/storage_service.dart';
+import 'package:myecommerceapp/state/app_state.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
