@@ -1,4 +1,4 @@
-import 'package:myecommerceapp/app.dart';
+import 'package:myecommerceapp/app/myecommerceapp.dart';
 import 'package:myecommerceapp/services/storage_service.dart';
 import 'package:myecommerceapp/state/app_state.dart';
 import 'package:material_ui/material_ui.dart';
