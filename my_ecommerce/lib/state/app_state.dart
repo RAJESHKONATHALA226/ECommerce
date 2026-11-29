@@ -132,8 +132,6 @@ class AppState extends ChangeNotifier {
 
   Future<Order> placeOrder({
     required PaymentMethod paymentMethod,
-    required String address,
-    String phoneNumber = '',
   }) async {
     if (_cart.isEmpty) {
       throw StateError('Cannot place an order with an empty cart.');
@@ -144,8 +142,6 @@ class AppState extends ChangeNotifier {
       items: List.unmodifiable(cartItems),
       paymentMethod: paymentMethod,
       placedAt: now,
-      address: address,
-      phoneNumber: phoneNumber,
     );
     _orders.insert(0, order);
     _cart.clear();

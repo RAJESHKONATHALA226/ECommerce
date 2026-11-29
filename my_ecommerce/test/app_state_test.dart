@@ -43,19 +43,11 @@ void main() {
 
   test('orders get unique ids, clear the cart and persist', () async {
     state.addToCart(first);
-    final a = await state.placeOrder(
-      paymentMethod: PaymentMethod.cod,
-      address: 'A',
-      phoneNumber: '9876543210',
-    );
+    final a = await state.placeOrder(paymentMethod: PaymentMethod.cod);
     expect(state.cartItems, isEmpty);
 
     state.addToCart(second);
-    final b = await state.placeOrder(
-      paymentMethod: PaymentMethod.upi,
-      address: 'B',
-      phoneNumber: '9123456789',
-    );
+    final b = await state.placeOrder(paymentMethod: PaymentMethod.upi);
     expect(a.id, isNot(b.id));
 
     state.addToCart(first);
@@ -66,14 +58,12 @@ void main() {
     expect(restored.orders.map((o) => o.id), [b.id, a.id]);
     expect(restored.orders.first.paymentMethod, PaymentMethod.upi);
     expect(restored.orders.first.total, second.price);
-    expect(restored.orders.first.address, 'B');
-    expect(restored.orders.first.phoneNumber, '9123456789');
     expect(restored.quantityOf(first.id), 1);
   });
 
   test('empty cart cannot be ordered', () {
     expect(
-      () => state.placeOrder(paymentMethod: PaymentMethod.cod, address: 'A'),
+      () => state.placeOrder(paymentMethod: PaymentMethod.cod),
       throwsStateError,
     );
   });
@@ -93,7 +83,6 @@ void main() {
       items: const [],
       paymentMethod: PaymentMethod.cod,
       placedAt: start,
-      address: 'A',
     );
     expect(order.statusAt(start), OrderStatus.placed);
     expect(

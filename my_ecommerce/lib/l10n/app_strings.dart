@@ -38,15 +38,6 @@ abstract class AppStrings {
   String get proceedToCheckout;
   String get checkout;
   String get totalPayable;
-  String get homeAddress;
-  String get address;
-  String get streetAddress;
-  String get state;
-  String get city;
-  String get pinCode;
-  String get phoneNumber;
-  String get invalidPhoneNumber;
-  String get enterAddressDetails;
   String get paymentMethod;
   String get confirmOrder;
   String get cod;
@@ -142,24 +133,6 @@ class EnglishStrings extends AppStrings {
   String get checkout => 'Checkout';
   @override
   String get totalPayable => 'Total Payable';
-  @override
-  String get homeAddress => 'Home Address (sample)';
-  @override
-  String get address => 'Near Hanuman Mandir, Sector 4';
-  @override
-  String get streetAddress => 'Street address';
-  @override
-  String get state => 'State';
-  @override
-  String get city => 'City';
-  @override
-  String get pinCode => 'PIN code';
-  @override
-  String get phoneNumber => 'Phone number';
-  @override
-  String get invalidPhoneNumber => 'Enter a valid 10-digit Indian phone number';
-  @override
-  String get enterAddressDetails => 'Enter complete address details';
   @override
   String get paymentMethod => 'Payment Method';
   @override

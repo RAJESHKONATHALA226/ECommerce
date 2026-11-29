@@ -10,8 +10,6 @@ class Order {
     required this.items,
     required this.paymentMethod,
     required this.placedAt,
-    required this.address,
-    this.phoneNumber = '',
   });
 
   /// Demo timings. There is no backend, so status depends on order age.
@@ -24,8 +22,6 @@ class Order {
   final List<CartItem> items;
   final PaymentMethod paymentMethod;
   final DateTime placedAt;
-  final String address;
-  final String phoneNumber;
 
   int get total => items.fold(0, (sum, item) => sum + item.lineTotal);
 
@@ -43,8 +39,6 @@ class Order {
     'items': items.map((item) => item.toJson()).toList(),
     'paymentMethod': paymentMethod.name,
     'placedAt': placedAt.toIso8601String(),
-    'address': address,
-    'phoneNumber': phoneNumber,
   };
 
   factory Order.fromJson(Map<String, dynamic> json) => Order(
@@ -54,7 +48,5 @@ class Order {
         .toList(),
     paymentMethod: PaymentMethod.values.byName(json['paymentMethod'] as String),
     placedAt: DateTime.parse(json['placedAt'] as String),
-    address: json['address'] as String,
-    phoneNumber: json['phoneNumber'] as String? ?? '',
   );
 }

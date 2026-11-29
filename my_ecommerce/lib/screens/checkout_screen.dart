@@ -48,7 +48,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       }
     }
     _submittedItems = state.cartItems;
-    final order = await state.placeOrder(paymentMethod: _method, address: '');
+    final order = await state.placeOrder(paymentMethod: _method);
     if (!mounted) return;
     // Keep only Home below, so Back cannot return to a finished checkout.
     Navigator.of(context).pushAndRemoveUntil(
