@@ -2,8 +2,7 @@ import '../models/order.dart';
 import '../models/product.dart';
 
 enum AppLanguage {
-  english('en', 'English'),
-  telugu('te', 'తెలుగు');
+  english('en', 'English');
 
   const AppLanguage(this.code, this.nativeName);
 
@@ -17,10 +16,7 @@ enum AppLanguage {
 abstract class AppStrings {
   const AppStrings();
 
-  static AppStrings of(AppLanguage language) => switch (language) {
-    AppLanguage.english => const EnglishStrings(),
-    AppLanguage.telugu => const TeluguStrings(),
-  };
+  static AppStrings of(AppLanguage language) => const EnglishStrings();
 
   String get appFirst;
   String get appSecond;
@@ -244,158 +240,4 @@ class EnglishStrings extends AppStrings {
   };
   @override
   Map<String, String> get productNames => const {};
-}
-
-class TeluguStrings extends AppStrings {
-  const TeluguStrings();
-
-  @override
-  String get appFirst => 'నా ';
-  @override
-  String get appSecond => 'ఈ-కామర్స్';
-  @override
-  String get home => 'హోమ్';
-  @override
-  String get cart => 'కార్ట్';
-  @override
-  String get myOrders => 'నా ఆర్డర్లు';
-  @override
-  String get searchHint => '"కుర్తీ", "మసాలా", "ఇయర్‌ఫోన్స్" వెతకండి…';
-  @override
-  String get noProducts => 'ఉత్పత్తులు ఏవీ దొరకలేదు';
-  @override
-  String get addToCart => 'కార్ట్‌లో చేర్చు';
-  @override
-  String get remove => 'తొలగించు';
-  @override
-  String get decrease => 'సంఖ్య తగ్గించు';
-  @override
-  String get increase => 'సంఖ్య పెంచు';
-  @override
-  String get yourCart => 'మీ కార్ట్';
-  @override
-  String get cartEmpty => 'మీ కార్ట్ ఖాళీగా ఉంది';
-  @override
-  String get subtotal => 'ఉప మొత్తం';
-  @override
-  String get delivery => 'డెలివరీ';
-  @override
-  String get free => 'ఉచితం';
-  @override
-  String get total => 'మొత్తం';
-  @override
-  String get proceedToCheckout => 'చెక్అవుట్‌కు వెళ్ళండి';
-  @override
-  String get checkout => 'చెక్అవుట్';
-  @override
-  String get totalPayable => 'చెల్లించవలసిన మొత్తం';
-  @override
-  String get homeAddress => 'ఇంటి చిరునామా (నమూనా)';
-  @override
-  String get address => 'హనుమాన్ మందిరం దగ్గర, సెక్టార్ 4';
-  @override
-  String get streetAddress => 'వీధి చిరునామా';
-  @override
-  String get state => 'రాష్ట్రం';
-  @override
-  String get city => 'నగరం';
-  @override
-  String get pinCode => 'పిన్ కోడ్';
-  @override
-  String get phoneNumber => 'ఫోన్ నంబర్';
-  @override
-  String get invalidPhoneNumber =>
-      'సరైన 10 అంకెల భారతీయ ఫోన్ నంబర్ నమోదు చేయండి';
-  @override
-  String get enterAddressDetails => 'పూర్తి చిరునామా వివరాలు నమోదు చేయండి';
-  @override
-  String get paymentMethod => 'చెల్లింపు విధానం';
-  @override
-  String get confirmOrder => 'ఆర్డర్ నిర్ధారించండి';
-  @override
-  String get cod => 'డెలివరీ సమయంలో నగదు (COD)';
-  @override
-  String get upi => 'యూపీఐ చెల్లింపు (డెమో)';
-  @override
-  String get noRealMoney => 'నిజమైన డబ్బు ఏదీ వసూలు చేయబడదు.';
-  @override
-  String get upiId => 'యూపీఐ ఐడీ';
-  @override
-  String get invalidUpi => 'సరైన యూపీఐ ఐడీ ఇవ్వండి, ఉదా: name@bank';
-  @override
-  String get simulating => 'చెల్లింపు అనుకరణ జరుగుతోంది…';
-  @override
-  String get cancel => 'రద్దు చేయి';
-  @override
-  String get orderSuccess => 'ఆర్డర్ విజయవంతమైంది!';
-  @override
-  String get orderConfirmed => 'మీ ఆర్డర్ ఖరారైంది.';
-  @override
-  String get orderId => 'ఆర్డర్ ఐడీ';
-  @override
-  String get thankYou => 'ధన్యవాదాలు';
-  @override
-  String get continueShopping => 'షాపింగ్ కొనసాగించండి';
-  @override
-  String get noOrders => 'ఇంకా ఆర్డర్లు లేవు';
-  @override
-  String get viewDetails => 'వివరాలు చూడండి ›';
-  @override
-  String get orderDetails => 'ఆర్డర్ వివరాలు';
-  @override
-  String get whereIsOrder => 'మీ ఆర్డర్ ఎక్కడ ఉంది?';
-  @override
-  String get items => 'వస్తువులు';
-  @override
-  String get statusPlaced => 'ఆర్డర్ చేయబడింది';
-  @override
-  String get statusProcessing => 'ప్రాసెస్ అవుతోంది';
-  @override
-  String get statusDelivered => 'డెలివరీ అయింది';
-  @override
-  String pay(String amount) => '$amount చెల్లించండి';
-  @override
-  String payment(String method) => 'చెల్లింపు: $method';
-  @override
-  String deliverTo(String place) => 'డెలివరీ చిరునామా: $place';
-  @override
-  String placedOn(String date) => 'ఆర్డర్ చేసిన తేదీ: $date';
-  @override
-  String totalAmount(String amount) => 'మొత్తం: $amount';
-  @override
-  String quantityPrice(int quantity, String price) =>
-      'సంఖ్య $quantity × $price';
-  @override
-  List<String> get months => const [
-    'జన',
-    'ఫిబ్ర',
-    'మార్చి',
-    'ఏప్రి',
-    'మే',
-    'జూన్',
-    'జులై',
-    'ఆగ',
-    'సెప్టెం',
-    'అక్టో',
-    'నవం',
-    'డిసెం',
-  ];
-  @override
-  Map<String, String> get categories => const {
-    'All': 'అన్నీ',
-    'festival': 'పండుగ దుస్తులు',
-    'electronics': 'ఎలక్ట్రానిక్స్',
-    'home': 'పూజ & వంటగది',
-  };
-  @override
-  Map<String, String> get productNames => const {
-    'p1': 'పండుగ పూజా పళ్ళెం',
-    'p2': 'ఎంబ్రాయిడరీ జుత్తీలు',
-    'p3': 'క్లాసిక్ స్నీకర్లు',
-    'p4': 'బ్లూటూత్ స్పీకర్',
-    'p5': 'వైర్‌లెస్ హెడ్‌ఫోన్లు',
-    'p6': 'వైర్డ్ ఇయర్‌ఫోన్లు',
-    'p7': 'కాటన్ కుర్తీ',
-    'p8': 'గరం మసాలా బాక్స్',
-  };
 }

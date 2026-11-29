@@ -106,22 +106,19 @@ void main() {
     );
   });
 
-  test('language choice persists', () async {
-    state.setLanguage(AppLanguage.telugu);
+  test('English language choice persists', () async {
+    state.setLanguage(AppLanguage.english);
     await Future<void>.delayed(Duration.zero);
 
     final restored = AppState(storage);
     await restored.load();
-    expect(restored.language, AppLanguage.telugu);
+    expect(restored.language, AppLanguage.english);
   });
 
-  test('every product and category has a Telugu name', () {
-    const telugu = TeluguStrings();
-    for (final product in dummyProducts) {
-      expect(telugu.productNames, contains(product.id));
-    }
+  test('every category has an English name', () {
+    const english = EnglishStrings();
     for (final key in categoryKeys) {
-      expect(telugu.categories, contains(key));
+      expect(english.categories, contains(key));
     }
   });
 
