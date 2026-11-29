@@ -1,9 +1,11 @@
+import 'dart:async';
+
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Key-value persistence, abstracted so tests can run without a device.
 abstract class StorageService {
   String? read(String key);
-  Future<void> write(String key, String value);
+  void write(String key, String value);
 }
 
 class PrefsStorageService implements StorageService {
@@ -18,8 +20,8 @@ class PrefsStorageService implements StorageService {
   String? read(String key) => _prefs.getString(key);
 
   @override
-  Future<void> write(String key, String value) async {
-    await _prefs.setString(key, value);
+  void write(String key, String value) {
+    unawaited(_prefs.setString(key, value));
   }
 }
 
@@ -30,7 +32,7 @@ class MemoryStorageService implements StorageService {
   String? read(String key) => _data[key];
 
   @override
-  Future<void> write(String key, String value) async {
+  void write(String key, String value) {
     _data[key] = value;
   }
 }

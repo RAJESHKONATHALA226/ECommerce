@@ -69,8 +69,8 @@ void main() {
   });
 
   test('corrupt saved data does not crash loading', () async {
-    await storage.write('cart_v1', 'not json');
-    await storage.write('orders_v1', '{}');
+    storage.write('cart_v1', 'not json');
+    storage.write('orders_v1', '{}');
     await state.load();
     expect(state.cartItems, isEmpty);
     expect(state.orders, isEmpty);

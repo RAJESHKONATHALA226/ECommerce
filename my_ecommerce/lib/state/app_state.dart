@@ -132,7 +132,7 @@ class AppState extends ChangeNotifier {
 
   Future<Order> placeOrder({
     required PaymentMethod paymentMethod,
-  }) async {
+  }) {
     if (_cart.isEmpty) {
       throw StateError('Cannot place an order with an empty cart.');
     }
@@ -144,9 +144,9 @@ class AppState extends ChangeNotifier {
     _orders.insert(0, order);
     _cart.clear();
     notifyListeners();
-    await _saveOrders();
-    await _saveCart();
-    return order;
+    _saveOrders();
+    _saveCart();
+    return Future.value(order);
   }
 
   /// Random suffix, re-drawn if it matches a stored order.
@@ -164,16 +164,16 @@ class AppState extends ChangeNotifier {
     _saveCart();
   }
 
-  Future<void> _saveCart() => _save(_cartKey, jsonEncode(_cart));
+  void _saveCart() => _save(_cartKey, jsonEncode(_cart));
 
-  Future<void> _saveOrders() => _save(
+  void _saveOrders() => _save(
     _ordersKey,
     jsonEncode(_orders.map((order) => order.toJson()).toList()),
   );
 
-  Future<void> _save(String key, String value) async {
+  void _save(String key, String value) {
     try {
-      await _storage.write(key, value);
+      _storage.write(key, value);
     } catch (error) {
       debugPrint('Could not save $key: $error');
     }
