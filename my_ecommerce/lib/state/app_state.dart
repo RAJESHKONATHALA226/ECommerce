@@ -10,7 +10,6 @@ import '../models/order.dart';
 import '../models/product.dart';
 import '../services/storage_service.dart';
 
-/// Single source of truth for the cart and order history.
 class AppState extends ChangeNotifier {
   AppState(this._storage);
 
@@ -22,7 +21,6 @@ class AppState extends ChangeNotifier {
   final StorageService _storage;
   final Random _random = Random();
 
-  /// Product id -> quantity. Keeps the order in which items were added.
   final Map<String, int> _cart = {};
   final List<Order> _orders = [];
 
@@ -44,12 +42,10 @@ class AppState extends ChangeNotifier {
       CartItem(product: _productById(entry.key)!, quantity: entry.value),
   ];
 
-  /// Total units in the cart (shown on the cart badge).
   int get cartCount => _cart.values.fold(0, (sum, q) => sum + q);
 
   int get cartTotal => cartItems.fold(0, (sum, item) => sum + item.lineTotal);
 
-  /// Newest first.
   List<Order> get orders => List.unmodifiable(_orders);
 
   int quantityOf(String productId) => _cart[productId] ?? 0;
@@ -61,7 +57,6 @@ class AppState extends ChangeNotifier {
     return null;
   }
 
-  /// Restores saved data. Unreadable data is skipped so the app still opens.
   Future<void> load() async {
     _cart.clear();
     _orders.clear();
@@ -114,7 +109,6 @@ class AppState extends ChangeNotifier {
     _cartChanged();
   }
 
-  /// Lowers the quantity by one; the item is removed when it reaches zero.
   void decrement(String productId) {
     final quantity = quantityOf(productId);
     if (quantity == 0) return;
@@ -149,7 +143,6 @@ class AppState extends ChangeNotifier {
     return Future.value(order);
   }
 
-  /// Random suffix, re-drawn if it matches a stored order.
   String _newOrderId() {
     String id;
     do {

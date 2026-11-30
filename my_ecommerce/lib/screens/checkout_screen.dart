@@ -14,7 +14,6 @@ import '../widgets/screen_title.dart';
 import '../widgets/upi_payment_dialog.dart';
 import 'order_success_screen.dart';
 
-/// Screen 3: order summary and payment.
 class CheckoutScreen extends StatefulWidget {
   const CheckoutScreen({super.key});
 
@@ -26,11 +25,10 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   PaymentMethod _method = PaymentMethod.cod;
   bool _submitting = false;
 
-  /// Keeps the summary visible while the cart is cleared during navigation.
   List<CartItem>? _submittedItems;
 
   Future<void> _confirm() async {
-    if (_submitting) return; // guards against double taps
+    if (_submitting) return;
     final state = AppScope.of(context);
     if (state.cartItems.isEmpty) return;
     setState(() => _submitting = true);
@@ -50,7 +48,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     _submittedItems = state.cartItems;
     final order = await state.placeOrder(paymentMethod: _method);
     if (!mounted) return;
-    // Keep only Home below, so Back cannot return to a finished checkout.
     Navigator.of(context).pushAndRemoveUntil(
       MaterialPageRoute<void>(builder: (_) => OrderSuccessScreen(order: order)),
       (route) => route.isFirst,

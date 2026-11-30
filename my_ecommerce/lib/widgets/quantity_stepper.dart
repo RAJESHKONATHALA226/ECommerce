@@ -13,7 +13,6 @@ class QuantityStepper extends StatelessWidget {
 
   final int quantity;
 
-  /// A null callback disables that button.
   final VoidCallback? onDecrement;
   final VoidCallback? onIncrement;
 

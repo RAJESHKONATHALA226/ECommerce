@@ -13,7 +13,7 @@ class AppDrawer extends StatelessWidget {
     final strings = AppScope.of(context).strings;
     void open(Widget screen) {
       final navigator = Navigator.of(context);
-      navigator.pop(); // close the drawer
+      navigator.pop();
       navigator.push(MaterialPageRoute<void>(builder: (_) => screen));
     }
 

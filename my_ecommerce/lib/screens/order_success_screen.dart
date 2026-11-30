@@ -10,7 +10,6 @@ import '../widgets/price_row.dart';
 import '../widgets/primary_button.dart';
 import 'my_orders_screen.dart';
 
-/// Screen 4: order confirmation.
 class OrderSuccessScreen extends StatelessWidget {
   const OrderSuccessScreen({super.key, required this.order});
 

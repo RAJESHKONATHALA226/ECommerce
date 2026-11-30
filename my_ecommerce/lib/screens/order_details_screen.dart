@@ -2,14 +2,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../state/app_scope.dart';
 import '../core/formatters.dart';
+import '../core/theme.dart';
+import '../models/cart_item.dart';
 import '../models/order.dart';
-import '../widgets/app_card.dart';
-import '../widgets/order_item_row.dart';
-import '../widgets/price_row.dart';
-import '../widgets/screen_title.dart';
-import '../widgets/status_chip.dart';
 
-/// Details for one order, opened from My Orders.
 class OrderDetailsScreen extends StatelessWidget {
   const OrderDetailsScreen({super.key, required this.order});
 
@@ -18,51 +14,157 @@ class OrderDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = AppScope.of(context).strings;
-    const status = OrderStatus.placed;
 
     return Scaffold(
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.only(bottom: 24),
           children: [
-            ScreenTitle(strings.orderDetails),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  strings.orderDetails,
+                  style: const TextStyle(
+                    fontSize: 26,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+            ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  AppCard(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        SelectableText(
-                          '#${order.id}',
-                          style: const TextStyle(fontWeight: FontWeight.w800),
-                        ),
-                        const SizedBox(height: 8),
-                        StatusChip(status: status),
-                        const Divider(),
-                        for (final item in order.items)
-                          OrderItemRow(item: item),
-                        const Divider(),
-                        PriceRow(
-                          label: strings.total,
-                          value: formatRupees(order.total),
-                          bold: true,
-                        ),
-                        Text(
-                          strings.payment(
-                            strings.paymentName(order.paymentMethod),
+              child: Material(
+                color: AppColors.white,
+                elevation: 2,
+                shadowColor: AppColors.skyBlue.withValues(alpha: 0.28),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(18),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      SelectableText(
+                        '#${order.id}',
+                        style: const TextStyle(fontWeight: FontWeight.w800),
+                      ),
+                      const SizedBox(height: 8),
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 6,
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColors.paleSkyBlue,
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Text(
+                            strings.statusName(OrderStatus.placed),
+                            style: const TextStyle(
+                              color: AppColors.blue,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
                         ),
-                      ],
-                    ),
+                      ),
+                      const Divider(),
+                      for (final item in order.items)
+                        buildOrderItem(context, item),
+                      const Divider(),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 4),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                strings.total,
+                                style: const TextStyle(
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                            Text(
+                              formatRupees(order.total),
+                              style: const TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Text(
+                        strings.payment(
+                          strings.paymentName(order.paymentMethod),
+                        ),
+                      ),
+                    ],
                   ),
-                ],
+                ),
               ),
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget buildOrderItem(BuildContext context, CartItem item) {
+    final strings = AppScope.of(context).strings;
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Row(
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+            child: Image.asset(
+              item.product.image,
+              width: 52,
+              height: 52,
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) {
+                return Container(
+                  width: 52,
+                  height: 52,
+                  color: AppColors.paleYellow,
+                  child: const Icon(Icons.shopping_bag_outlined),
+                );
+              },
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  strings.productName(item.product),
+                  style: const TextStyle(fontWeight: FontWeight.w600),
+                ),
+                Text(
+                  strings.quantityPrice(
+                    item.quantity,
+                    formatRupees(item.product.price),
+                  ),
+                  style: const TextStyle(color: AppColors.muted, fontSize: 13),
+                ),
+              ],
+            ),
+          ),
+          Text(
+            formatRupees(item.lineTotal),
+            style: const TextStyle(fontWeight: FontWeight.w700),
+          ),
+        ],
       ),
     );
   }

@@ -16,17 +16,21 @@ class MYEcommerceApp extends StatelessWidget {
     return AppScope(
       state: state,
       child: Builder(
-        builder: (context) => MaterialApp(
-          title: 'MYEcommerce',
-          debugShowCheckedModeBanner: false,
-          theme: buildAppTheme(),
-          locale: Locale(AppScope.of(context).language.code),
-          supportedLocales: [
-            for (final language in AppLanguage.values) Locale(language.code),
-          ],
-          localizationsDelegates: GlobalMaterialLocalizations.delegates,
-          home: const HomeScreen(),
-        ),
+        builder: (context) {
+          final currentState = AppScope.of(context);
+
+          return MaterialApp(
+            title: 'MYEcommerce',
+            debugShowCheckedModeBanner: false,
+            theme: buildAppTheme(),
+            locale: Locale(currentState.language.code),
+            supportedLocales: [
+              for (final language in AppLanguage.values) Locale(language.code),
+            ],
+            localizationsDelegates: GlobalMaterialLocalizations.delegates,
+            home: const HomeScreen(),
+          );
+        },
       ),
     );
   }

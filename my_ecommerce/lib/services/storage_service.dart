@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Key-value persistence, abstracted so tests can run without a device.
 abstract class StorageService {
   String? read(String key);
   void write(String key, String value);

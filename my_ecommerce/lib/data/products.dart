@@ -2,7 +2,6 @@ import '../models/product.dart';
 
 const allCategory = 'All';
 
-/// Category keys; their labels are in l10n/app_strings.dart.
 const categoryKeys = [allCategory, 'festival', 'electronics', 'home'];
 
 const dummyProducts = <Product>[

@@ -8,11 +8,9 @@ enum AppLanguage {
 
   final String code;
 
-  /// Shown on the selector, always in its own script.
   final String nativeName;
 }
 
-/// All user-facing text. A string missing from either language will not compile.
 abstract class AppStrings {
   const AppStrings();
 
@@ -66,7 +64,6 @@ abstract class AppStrings {
   String quantityPrice(int quantity, String price);
   Map<String, String> get categories;
 
-  /// Product id -> translated name. Empty for English.
   Map<String, String> get productNames;
 
   String productName(Product product) =>

@@ -5,7 +5,6 @@ import 'package:material_ui/material_ui.dart';
 import '../core/formatters.dart';
 import '../state/app_scope.dart';
 
-/// Simulated UPI payment. Returns true on "success"; no money is moved.
 class UpiPaymentDialog extends StatefulWidget {
   const UpiPaymentDialog({super.key, required this.amount});
 

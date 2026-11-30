@@ -10,7 +10,6 @@ class Product {
   final String id;
   final String name;
 
-  /// Price in whole rupees.
   final int price;
   final String image;
   final String category;

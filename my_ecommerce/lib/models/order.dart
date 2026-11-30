@@ -13,7 +13,6 @@ class Order {
 
   final String id;
 
-  /// Snapshot taken at checkout, so later catalogue changes do not alter it.
   final List<CartItem> items;
   final PaymentMethod paymentMethod;
 

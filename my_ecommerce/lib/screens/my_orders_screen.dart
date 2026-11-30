@@ -10,7 +10,6 @@ import '../widgets/screen_title.dart';
 import '../widgets/status_chip.dart';
 import 'order_details_screen.dart';
 
-/// Screen 5: order history.
 class MyOrdersScreen extends StatefulWidget {
   const MyOrdersScreen({super.key});
 

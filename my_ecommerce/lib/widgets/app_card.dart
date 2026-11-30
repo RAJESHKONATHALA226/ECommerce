@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/theme.dart';
 
-/// Rounded, softly shadowed container used across all screens.
 class AppCard extends StatelessWidget {
   const AppCard({
     super.key,

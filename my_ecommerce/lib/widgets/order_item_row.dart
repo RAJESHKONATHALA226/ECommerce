@@ -6,7 +6,6 @@ import '../core/theme.dart';
 import '../models/cart_item.dart';
 import 'product_image.dart';
 
-/// Read-only line item for checkout, order success and order details.
 class OrderItemRow extends StatelessWidget {
   const OrderItemRow({super.key, required this.item});
 

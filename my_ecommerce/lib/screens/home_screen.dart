@@ -7,7 +7,6 @@ import '../widgets/app_drawer.dart';
 import '../widgets/cart_icon_button.dart';
 import '../widgets/product_card.dart';
 
-/// Screen 1: product listing.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 

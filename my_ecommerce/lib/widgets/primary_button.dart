@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/theme.dart';
 
-/// Full-width pill button for the main action on a screen.
 class PrimaryButton extends StatelessWidget {
   const PrimaryButton({
     super.key,

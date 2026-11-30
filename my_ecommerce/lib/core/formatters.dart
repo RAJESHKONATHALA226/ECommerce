@@ -1,4 +1,3 @@
-/// Formats whole rupees with Indian digit grouping: 123456 -> ₹1,23,456.
 String formatRupees(int amount) {
   final digits = amount.abs().toString();
   var result = digits;

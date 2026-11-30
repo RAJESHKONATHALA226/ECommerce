@@ -14,7 +14,6 @@ import '../widgets/quantity_stepper.dart';
 import '../widgets/screen_title.dart';
 import 'checkout_screen.dart';
 
-/// Screen 2: shopping cart.
 class CartScreen extends StatelessWidget {
   const CartScreen({super.key});
 
@@ -104,7 +103,6 @@ class _CartTile extends StatelessWidget {
                     ),
                     QuantityStepper(
                       quantity: item.quantity,
-                      // Removing is done with the bin icon.
                       onDecrement: item.quantity > 1
                           ? () => state.decrement(product.id)
                           : null,
