@@ -1,3 +1,4 @@
+
 import 'dart:convert';
 import 'dart:math';
 
@@ -13,87 +14,161 @@ import '../services/storage_service.dart';
 class AppState extends ChangeNotifier {
   AppState(this._storage);
 
-  static const maxQuantity = 10;
-  static const _cartKey = 'cart_v1';
-  static const _ordersKey = 'orders_v1';
-  static const _languageKey = 'language_v1';
+  // Maximum quantity of one product
+  static const int maxQuantity = 10;
+
+  // Keys used to save data
+  static const String _cartKey = 'cart_v1';
+  static const String _ordersKey = 'orders_v1';
+  static const String _languageKey = 'language_v1';
 
   final StorageService _storage;
   final Random _random = Random();
 
+  // Product ID and quantity
   final Map<String, int> _cart = {};
+
+  // All placed orders
   final List<Order> _orders = [];
 
+  // Selected language
   AppLanguage _language = AppLanguage.english;
 
+  // Get selected language
   AppLanguage get language => _language;
 
-  AppStrings get strings => AppStrings.of(_language);
+  // Get text in selected language
+  AppStrings get strings {
+    return AppStrings.of(_language);
+  }
 
+  // Change language
   void setLanguage(AppLanguage language) {
-    if (language == _language) return;
+    if (_language == language) {
+      return;
+    }
+
     _language = language;
+
     notifyListeners();
+
     _save(_languageKey, language.code);
   }
 
-  List<CartItem> get cartItems => [
-    for (final entry in _cart.entries)
-      CartItem(product: _productById(entry.key)!, quantity: entry.value),
-  ];
+  // Get cart products
+  List<CartItem> get cartItems {
+    List<CartItem> items = [];
 
-  int get cartCount => _cart.values.fold(0, (sum, q) => sum + q);
+    for (String productId in _cart.keys) {
+      Product? product = _productById(productId);
 
-  int get cartTotal => cartItems.fold(0, (sum, item) => sum + item.lineTotal);
-
-  List<Order> get orders => List.unmodifiable(_orders);
-
-  int quantityOf(String productId) => _cart[productId] ?? 0;
-
-  Product? _productById(String id) {
-    for (final product in dummyProducts) {
-      if (product.id == id) return product;
+      if (product != null) {
+        items.add(
+          CartItem(
+            product: product,
+            quantity: _cart[productId]!,
+          ),
+        );
+      }
     }
+
+    return items;
+  }
+
+  // Get total number of products in cart
+  int get cartCount {
+    int count = 0;
+
+    for (int quantity in _cart.values) {
+      count = count + quantity;
+    }
+
+    return count;
+  }
+
+  // Get total cart price
+  int get cartTotal {
+    int total = 0;
+
+    for (CartItem item in cartItems) {
+      total = total + item.lineTotal;
+    }
+
+    return total;
+  }
+
+  // Get all orders
+  List<Order> get orders {
+    return List.unmodifiable(_orders);
+  }
+
+  // Get quantity of a product
+  int quantityOf(String productId) {
+    return _cart[productId] ?? 0;
+  }
+
+  // Find product using its ID
+  Product? _productById(String id) {
+    for (Product product in dummyProducts) {
+      if (product.id == id) {
+        return product;
+      }
+    }
+
     return null;
   }
 
+  // Load saved cart, orders and language
   Future<void> load() async {
     _cart.clear();
     _orders.clear();
 
+    // Load language
     try {
-      final code = _storage.read(_languageKey);
-      _language = AppLanguage.values.firstWhere(
-        (language) => language.code == code,
-        orElse: () => AppLanguage.english,
-      );
+      String? savedLanguage = _storage.read(_languageKey);
+
+      for (AppLanguage language in AppLanguage.values) {
+        if (language.code == savedLanguage) {
+          _language = language;
+          break;
+        }
+      }
     } catch (error) {
       debugPrint('Could not restore language: $error');
     }
 
+    // Load cart
     try {
-      final raw = _storage.read(_cartKey);
-      if (raw != null) {
-        final saved = jsonDecode(raw) as Map<String, dynamic>;
-        for (final entry in saved.entries) {
-          final quantity = entry.value as int;
-          if (_productById(entry.key) != null && quantity > 0) {
-            _cart[entry.key] = min(quantity, maxQuantity);
+      String? savedCart = _storage.read(_cartKey);
+
+      if (savedCart != null) {
+        Map<String, dynamic> data =
+            jsonDecode(savedCart) as Map<String, dynamic>;
+
+        data.forEach((productId, quantity) {
+          if (_productById(productId) != null && quantity is int) {
+            if (quantity > 0) {
+              _cart[productId] = min(quantity, maxQuantity);
+            }
           }
-        }
+        });
       }
     } catch (error) {
       debugPrint('Could not restore cart: $error');
     }
 
+    // Load orders
     try {
-      final raw = _storage.read(_ordersKey);
-      if (raw != null) {
-        _orders.addAll(
-          (jsonDecode(raw) as List<dynamic>).map(
-            (e) => Order.fromJson(e as Map<String, dynamic>),
-          ),
-        );
+      String? savedOrders = _storage.read(_ordersKey);
+
+      if (savedOrders != null) {
+        List<dynamic> data = jsonDecode(savedOrders) as List<dynamic>;
+
+        for (var item in data) {
+          _orders.add(
+            Order.fromJson(item as Map<String, dynamic>),
+          );
+        }
       }
     } catch (error) {
       debugPrint('Could not restore orders: $error');
@@ -102,68 +177,108 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  // Add product to cart
   void addToCart(Product product) {
-    final quantity = quantityOf(product.id);
-    if (quantity >= maxQuantity) return;
+    int quantity = quantityOf(product.id);
+
+    if (quantity >= maxQuantity) {
+      return;
+    }
+
     _cart[product.id] = quantity + 1;
+
     _cartChanged();
   }
 
+  // Decrease product quantity
   void decrement(String productId) {
-    final quantity = quantityOf(productId);
-    if (quantity == 0) return;
+    int quantity = quantityOf(productId);
+
+    if (quantity == 0) {
+      return;
+    }
+
     if (quantity == 1) {
       _cart.remove(productId);
     } else {
       _cart[productId] = quantity - 1;
     }
+
     _cartChanged();
   }
 
+  // Remove product from cart
   void removeFromCart(String productId) {
-    if (_cart.remove(productId) != null) _cartChanged();
+    _cart.remove(productId);
+
+    _cartChanged();
   }
 
+  // Place an order
   Future<Order> placeOrder({
     required PaymentMethod paymentMethod,
-  }) {
+  }) async {
     if (_cart.isEmpty) {
-      throw StateError('Cannot place an order with an empty cart.');
+      throw StateError('Cart is empty');
     }
-    final order = Order(
+
+    Order order = Order(
       id: _newOrderId(),
       items: List.unmodifiable(cartItems),
       paymentMethod: paymentMethod,
     );
+
     _orders.insert(0, order);
+
     _cart.clear();
+
     notifyListeners();
+
     _saveOrders();
     _saveCart();
-    return Future.value(order);
+
+    return order;
   }
 
+  // Generate unique order ID
   String _newOrderId() {
-    String id;
+    String orderId;
+
     do {
-      final suffix = _random.nextInt(1000000).toString().padLeft(6, '0');
-      id = 'ORD-$suffix';
-    } while (_orders.any((order) => order.id == id));
-    return id;
+      int number = _random.nextInt(1000000);
+
+      String numberText = number.toString().padLeft(6, '0');
+
+      orderId = 'ORD-$numberText';
+    } while (_orders.any((order) => order.id == orderId));
+
+    return orderId;
   }
 
+  // Update cart and save it
   void _cartChanged() {
     notifyListeners();
+
     _saveCart();
   }
 
-  void _saveCart() => _save(_cartKey, jsonEncode(_cart));
+  // Save cart
+  void _saveCart() {
+    _save(_cartKey, jsonEncode(_cart));
+  }
 
-  void _saveOrders() => _save(
-    _ordersKey,
-    jsonEncode(_orders.map((order) => order.toJson()).toList()),
-  );
+  // Save orders
+  void _saveOrders() {
+    List<Map<String, dynamic>> orderData = [];
 
+    for (Order order in _orders) {
+      orderData.add(order.toJson());
+    }
+
+    _save(_ordersKey, jsonEncode(orderData));
+  }
+
+  // Save data using storage service
   void _save(String key, String value) {
     try {
       _storage.write(key, value);
