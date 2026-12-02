@@ -1,6 +1,6 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
-import '../state/app_scope.dart';
+import '../l10n/app_strings.dart';
 import '../core/theme.dart';
 import '../models/order.dart';
 
@@ -11,11 +11,12 @@ class StatusChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final backgroundColor = switch (status) {
-      OrderStatus.placed => AppColors.paleSkyBlue,
-      OrderStatus.processing => AppColors.skyBlue,
-      OrderStatus.delivered => AppColors.paleYellow,
-    };
+    Color backgroundColor = AppColors.paleSkyBlue;
+    if (status == OrderStatus.processing) {
+      backgroundColor = AppColors.skyBlue;
+    } else if (status == OrderStatus.delivered) {
+      backgroundColor = AppColors.paleYellow;
+    }
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
@@ -23,7 +24,7 @@ class StatusChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(
-        AppScope.of(context).strings.statusName(status),
+        const EnglishStrings().statusName(status),
         style: TextStyle(
           color: AppColors.blue,
           fontSize: 12,

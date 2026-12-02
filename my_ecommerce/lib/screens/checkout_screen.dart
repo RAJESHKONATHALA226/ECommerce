@@ -1,10 +1,10 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
-import '../core/formatters.dart';
 import '../core/theme.dart';
 import '../models/cart_item.dart';
 import '../models/order.dart';
-import '../state/app_scope.dart';
+import '../l10n/app_strings.dart';
+import '../state/app_state.dart';
 import '../widgets/app_card.dart';
 import '../widgets/order_item_row.dart';
 import '../widgets/payment_option_card.dart';
@@ -15,7 +15,9 @@ import '../widgets/upi_payment_dialog.dart';
 import 'order_success_screen.dart';
 
 class CheckoutScreen extends StatefulWidget {
-  const CheckoutScreen({super.key});
+  const CheckoutScreen({super.key, required this.state});
+
+  final AppState state;
 
   @override
   State<CheckoutScreen> createState() => _CheckoutScreenState();
@@ -29,7 +31,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
 
   Future<void> _confirm() async {
     if (_submitting) return;
-    final state = AppScope.of(context);
+    final state = widget.state;
     if (state.cartItems.isEmpty) return;
     setState(() => _submitting = true);
 
@@ -49,17 +51,22 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     final order = await state.placeOrder(paymentMethod: _method);
     if (!mounted) return;
     Navigator.of(context).pushAndRemoveUntil(
-      MaterialPageRoute<void>(builder: (_) => OrderSuccessScreen(order: order)),
+      MaterialPageRoute<void>(
+        builder: (_) => OrderSuccessScreen(order: order, state: state),
+      ),
       (route) => route.isFirst,
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final state = AppScope.of(context);
-    final strings = state.strings;
+    final state = widget.state;
+    const strings = EnglishStrings();
     final items = _submittedItems ?? state.cartItems;
-    final total = items.fold<int>(0, (sum, item) => sum + item.lineTotal);
+    int total = 0;
+    for (CartItem item in items) {
+      total = total + item.lineTotal;
+    }
 
     return Scaffold(
       body: SafeArea(
@@ -79,7 +86,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         const Divider(),
                         PriceRow(
                           label: strings.subtotal,
-                          value: formatRupees(total),
+                          value: strings.formatRupees(total),
                         ),
                         PriceRow(
                           label: strings.delivery,
@@ -88,7 +95,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         ),
                         PriceRow(
                           label: strings.totalPayable,
-                          value: formatRupees(total),
+                          value: strings.formatRupees(total),
                           bold: true,
                         ),
                       ],
@@ -129,7 +136,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             padding: const EdgeInsets.all(16),
             child: PrimaryButton(
               key: const ValueKey('confirm_order'),
-              label: '${strings.confirmOrder} • ${formatRupees(total)}',
+              label: '${strings.confirmOrder} • ${strings.formatRupees(total)}',
               color: AppColors.blue,
               onPressed: _submitting || items.isEmpty ? null : _confirm,
             ),

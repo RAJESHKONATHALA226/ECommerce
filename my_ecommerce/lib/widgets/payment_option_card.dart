@@ -1,6 +1,6 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
-import '../state/app_scope.dart';
+import '../l10n/app_strings.dart';
 import '../core/theme.dart';
 import '../models/order.dart';
 import 'app_card.dart';
@@ -41,7 +41,7 @@ class PaymentOptionCard extends StatelessWidget {
           const SizedBox(width: 12),
           Expanded(
             child: Text(
-              AppScope.of(context).strings.paymentName(method),
+              const EnglishStrings().paymentName(method),
               style: const TextStyle(fontWeight: FontWeight.w700),
             ),
           ),

@@ -1,7 +1,8 @@
 import 'package:myecommerceapp/app/myecommerceapp.dart';
+import 'package:myecommerceapp/l10n/app_strings.dart';
 import 'package:myecommerceapp/services/storage_service.dart';
 import 'package:myecommerceapp/state/app_state.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -10,7 +11,7 @@ void main() {
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
 
-    final state = AppState(MemoryStorageService());
+    final state = AppState(StorageService.memory());
     await tester.pumpWidget(MYEcommerceApp(state: state));
 
     await tester.tap(find.byKey(const ValueKey('add_p1')));
@@ -18,9 +19,10 @@ void main() {
     expect(state.cartCount, 1);
     expect(find.byKey(const ValueKey('cart_count')), findsOneWidget);
 
-    await tester.tap(find.byTooltip(state.strings.cart));
+    const strings = EnglishStrings();
+    await tester.tap(find.byTooltip(strings.cart));
     await tester.pumpAndSettle();
-    await tester.tap(find.text(state.strings.proceedToCheckout));
+    await tester.tap(find.text(strings.proceedToCheckout));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('street_address')), findsNothing);
     expect(find.byKey(const ValueKey('phone_number')), findsNothing);
@@ -32,7 +34,7 @@ void main() {
     expect(state.orders, hasLength(1));
     expect(state.cartCount, 0);
 
-    final button = find.text(state.strings.myOrders);
+    final button = find.text(strings.myOrders);
     await tester.scrollUntilVisible(
       button,
       200,
@@ -51,7 +53,7 @@ void main() {
     addTearDown(tester.view.reset);
 
     await tester.pumpWidget(
-      MYEcommerceApp(state: AppState(MemoryStorageService())),
+      MYEcommerceApp(state: AppState(StorageService.memory())),
     );
     expect(find.text('Classic Sneakers'), findsOneWidget);
     expect(find.byTooltip('Cart'), findsOneWidget);

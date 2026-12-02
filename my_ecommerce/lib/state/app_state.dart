@@ -1,17 +1,16 @@
-
 import 'dart:convert';
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 
 import '../data/products.dart';
-import '../l10n/app_strings.dart';
 import '../models/cart_item.dart';
 import '../models/order.dart';
 import '../models/product.dart';
 import '../services/storage_service.dart';
 
 class AppState extends ChangeNotifier {
+  // AppState keeps the cart and orders for the whole app.
   AppState(this._storage);
 
   // Maximum quantity of one product
@@ -20,8 +19,6 @@ class AppState extends ChangeNotifier {
   // Keys used to save data
   static const String _cartKey = 'cart_v1';
   static const String _ordersKey = 'orders_v1';
-  static const String _languageKey = 'language_v1';
-
   final StorageService _storage;
   final Random _random = Random();
 
@@ -31,30 +28,6 @@ class AppState extends ChangeNotifier {
   // All placed orders
   final List<Order> _orders = [];
 
-  // Selected language
-  AppLanguage _language = AppLanguage.english;
-
-  // Get selected language
-  AppLanguage get language => _language;
-
-  // Get text in selected language
-  AppStrings get strings {
-    return AppStrings.of(_language);
-  }
-
-  // Change language
-  void setLanguage(AppLanguage language) {
-    if (_language == language) {
-      return;
-    }
-
-    _language = language;
-
-    notifyListeners();
-
-    _save(_languageKey, language.code);
-  }
-
   // Get cart products
   List<CartItem> get cartItems {
     List<CartItem> items = [];
@@ -63,12 +36,7 @@ class AppState extends ChangeNotifier {
       Product? product = _productById(productId);
 
       if (product != null) {
-        items.add(
-          CartItem(
-            product: product,
-            quantity: _cart[productId]!,
-          ),
-        );
+        items.add(CartItem(product: product, quantity: _cart[productId]!));
       }
     }
 
@@ -99,7 +67,11 @@ class AppState extends ChangeNotifier {
 
   // Get all orders
   List<Order> get orders {
-    return List.unmodifiable(_orders);
+    List<Order> result = [];
+    for (Order order in _orders) {
+      result.add(order);
+    }
+    return result;
   }
 
   // Get quantity of a product
@@ -118,24 +90,10 @@ class AppState extends ChangeNotifier {
     return null;
   }
 
-  // Load saved cart, orders and language
+  // Load saved cart and orders
   Future<void> load() async {
     _cart.clear();
     _orders.clear();
-
-    // Load language
-    try {
-      String? savedLanguage = _storage.read(_languageKey);
-
-      for (AppLanguage language in AppLanguage.values) {
-        if (language.code == savedLanguage) {
-          _language = language;
-          break;
-        }
-      }
-    } catch (error) {
-      debugPrint('Could not restore language: $error');
-    }
 
     // Load cart
     try {
@@ -145,13 +103,16 @@ class AppState extends ChangeNotifier {
         Map<String, dynamic> data =
             jsonDecode(savedCart) as Map<String, dynamic>;
 
-        data.forEach((productId, quantity) {
-          if (_productById(productId) != null && quantity is int) {
+        for (String productId in data.keys) {
+          int? quantity = data[productId] is int
+              ? data[productId] as int
+              : null;
+          if (_productById(productId) != null && quantity != null) {
             if (quantity > 0) {
               _cart[productId] = min(quantity, maxQuantity);
             }
           }
-        });
+        }
       }
     } catch (error) {
       debugPrint('Could not restore cart: $error');
@@ -165,9 +126,7 @@ class AppState extends ChangeNotifier {
         List<dynamic> data = jsonDecode(savedOrders) as List<dynamic>;
 
         for (var item in data) {
-          _orders.add(
-            Order.fromJson(item as Map<String, dynamic>),
-          );
+          _orders.add(Order.fromJson(item as Map<String, dynamic>));
         }
       }
     } catch (error) {
@@ -215,16 +174,14 @@ class AppState extends ChangeNotifier {
   }
 
   // Place an order
-  Future<Order> placeOrder({
-    required PaymentMethod paymentMethod,
-  }) async {
+  Future<Order> placeOrder({required PaymentMethod paymentMethod}) async {
     if (_cart.isEmpty) {
       throw StateError('Cart is empty');
     }
 
     Order order = Order(
       id: _newOrderId(),
-      items: List.unmodifiable(cartItems),
+      items: cartItems,
       paymentMethod: paymentMethod,
     );
 
@@ -242,15 +199,21 @@ class AppState extends ChangeNotifier {
 
   // Generate unique order ID
   String _newOrderId() {
-    String orderId;
+    String orderId = '';
+    bool alreadyUsed = true;
 
-    do {
+    while (alreadyUsed) {
       int number = _random.nextInt(1000000);
-
       String numberText = number.toString().padLeft(6, '0');
-
       orderId = 'ORD-$numberText';
-    } while (_orders.any((order) => order.id == orderId));
+      alreadyUsed = false;
+
+      for (Order oldOrder in _orders) {
+        if (oldOrder.id == orderId) {
+          alreadyUsed = true;
+        }
+      }
+    }
 
     return orderId;
   }

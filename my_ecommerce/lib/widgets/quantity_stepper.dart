@@ -1,6 +1,6 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
-import '../state/app_scope.dart';
+import '../l10n/app_strings.dart';
 import '../core/theme.dart';
 
 class QuantityStepper extends StatelessWidget {
@@ -18,7 +18,7 @@ class QuantityStepper extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final strings = AppScope.of(context).strings;
+    const strings = EnglishStrings();
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [

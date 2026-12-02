@@ -1,4 +1,3 @@
-import 'package:myecommerceapp/core/formatters.dart';
 import 'package:myecommerceapp/data/products.dart';
 import 'package:myecommerceapp/l10n/app_strings.dart';
 import 'package:myecommerceapp/models/order.dart';
@@ -7,13 +6,13 @@ import 'package:myecommerceapp/state/app_state.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  late MemoryStorageService storage;
+  late StorageService storage;
   late AppState state;
   final first = dummyProducts[0];
   final second = dummyProducts[1];
 
   setUp(() {
-    storage = MemoryStorageService();
+    storage = StorageService.memory();
     state = AppState(storage);
   });
 
@@ -76,13 +75,10 @@ void main() {
     expect(state.orders, isEmpty);
   });
 
-  test('English language choice persists', () async {
-    state.setLanguage(AppLanguage.english);
-    await Future<void>.delayed(Duration.zero);
-
-    final restored = AppState(storage);
-    await restored.load();
-    expect(restored.language, AppLanguage.english);
+  test('app text is English only', () {
+    const english = EnglishStrings();
+    expect(english.appFirst, 'MY');
+    expect(english.appSecond, 'Ecommerce');
   });
 
   test('every category has an English name', () {
@@ -93,10 +89,11 @@ void main() {
   });
 
   test('rupees use Indian digit grouping', () {
-    expect(formatRupees(0), '₹0');
-    expect(formatRupees(999), '₹999');
-    expect(formatRupees(3198), '₹3,198');
-    expect(formatRupees(123456), '₹1,23,456');
-    expect(formatRupees(12345678), '₹1,23,45,678');
+    const english = EnglishStrings();
+    expect(english.formatRupees(0), '₹0');
+    expect(english.formatRupees(999), '₹999');
+    expect(english.formatRupees(3198), '₹3,198');
+    expect(english.formatRupees(123456), '₹1,23,456');
+    expect(english.formatRupees(12345678), '₹1,23,45,678');
   });
 }

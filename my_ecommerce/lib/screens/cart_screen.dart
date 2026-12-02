@@ -1,9 +1,8 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
-import '../core/formatters.dart';
 import '../core/theme.dart';
 import '../models/cart_item.dart';
-import '../state/app_scope.dart';
+import '../l10n/app_strings.dart';
 import '../state/app_state.dart';
 import '../widgets/app_card.dart';
 import '../widgets/empty_state.dart';
@@ -15,13 +14,14 @@ import '../widgets/screen_title.dart';
 import 'checkout_screen.dart';
 
 class CartScreen extends StatelessWidget {
-  const CartScreen({super.key});
+  const CartScreen({super.key, required this.state});
+
+  final AppState state;
 
   @override
   Widget build(BuildContext context) {
-    final state = AppScope.of(context);
     final items = state.cartItems;
-    final strings = state.strings;
+    const strings = EnglishStrings();
 
     return Scaffold(
       body: SafeArea(
@@ -41,6 +41,7 @@ class CartScreen extends StatelessWidget {
                       itemBuilder: (_, index) => _CartTile(
                         key: ValueKey(items[index].product.id),
                         item: items[index],
+                        state: state,
                       ),
                     ),
             ),
@@ -49,19 +50,19 @@ class CartScreen extends StatelessWidget {
       ),
       bottomNavigationBar: items.isEmpty
           ? null
-          : _CartSummary(total: state.cartTotal),
+          : _CartSummary(total: state.cartTotal, state: state),
     );
   }
 }
 
 class _CartTile extends StatelessWidget {
-  const _CartTile({super.key, required this.item});
+  const _CartTile({super.key, required this.item, required this.state});
 
   final CartItem item;
+  final AppState state;
 
   @override
   Widget build(BuildContext context) {
-    final state = AppScope.of(context);
     final product = item.product;
     return AppCard(
       child: Row(
@@ -76,13 +77,13 @@ class _CartTile extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Text(
-                        state.strings.productName(product),
+                        const EnglishStrings().productName(product),
                         style: const TextStyle(fontWeight: FontWeight.w600),
                       ),
                     ),
                     IconButton(
                       key: ValueKey('remove_${product.id}'),
-                      tooltip: state.strings.remove,
+                      tooltip: const EnglishStrings().remove,
                       icon: const Icon(Icons.delete, color: AppColors.blue),
                       onPressed: () => state.removeFromCart(product.id),
                     ),
@@ -95,7 +96,7 @@ class _CartTile extends StatelessWidget {
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     Text(
-                      formatRupees(item.lineTotal),
+                      const EnglishStrings().formatRupees(item.lineTotal),
                       style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w800,
@@ -122,13 +123,14 @@ class _CartTile extends StatelessWidget {
 }
 
 class _CartSummary extends StatelessWidget {
-  const _CartSummary({required this.total});
+  const _CartSummary({required this.total, required this.state});
 
   final int total;
+  final AppState state;
 
   @override
   Widget build(BuildContext context) {
-    final strings = AppScope.of(context).strings;
+    const strings = EnglishStrings();
     return Container(
       decoration: const BoxDecoration(
         color: AppColors.paleSkyBlue,
@@ -141,7 +143,10 @@ class _CartSummary extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              PriceRow(label: strings.subtotal, value: formatRupees(total)),
+              PriceRow(
+                label: strings.subtotal,
+                value: strings.formatRupees(total),
+              ),
               PriceRow(
                 label: strings.delivery,
                 value: strings.free,
@@ -149,7 +154,7 @@ class _CartSummary extends StatelessWidget {
               ),
               PriceRow(
                 label: strings.total,
-                value: formatRupees(total),
+                value: strings.formatRupees(total),
                 bold: true,
               ),
               const SizedBox(height: 12),
@@ -158,7 +163,7 @@ class _CartSummary extends StatelessWidget {
                 color: AppColors.blue,
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
-                    builder: (_) => const CheckoutScreen(),
+                    builder: (_) => CheckoutScreen(state: state),
                   ),
                 ),
               ),

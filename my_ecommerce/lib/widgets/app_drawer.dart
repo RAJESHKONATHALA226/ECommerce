@@ -1,16 +1,19 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
-import '../state/app_scope.dart';
+import '../l10n/app_strings.dart';
+import '../state/app_state.dart';
 import '../core/theme.dart';
 import '../screens/cart_screen.dart';
 import '../screens/my_orders_screen.dart';
 
 class AppDrawer extends StatelessWidget {
-  const AppDrawer({super.key});
+  const AppDrawer({super.key, required this.state});
+
+  final AppState state;
 
   @override
   Widget build(BuildContext context) {
-    final strings = AppScope.of(context).strings;
+    const strings = EnglishStrings();
     void open(Widget screen) {
       final navigator = Navigator.of(context);
       navigator.pop();
@@ -41,12 +44,12 @@ class AppDrawer extends StatelessWidget {
             ListTile(
               leading: const Icon(Icons.shopping_cart_outlined),
               title: Text(strings.cart),
-              onTap: () => open(const CartScreen()),
+              onTap: () => open(CartScreen(state: state)),
             ),
             ListTile(
               leading: const Icon(Icons.receipt_long_outlined),
               title: Text(strings.myOrders),
-              onTap: () => open(const MyOrdersScreen()),
+              onTap: () => open(MyOrdersScreen(state: state)),
             ),
           ],
         ),

@@ -1,54 +1,37 @@
-
 import 'dart:async';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
-// Storage blueprint
-abstract class StorageService {
-  String? read(String key);
+// StorageService reads and writes saved app data.
+// It can use real device storage or temporary memory storage.
+class StorageService {
+  StorageService(this.prefs);
 
-  void write(String key, String value);
-}
+  StorageService.memory() : prefs = null;
 
-// Save data on the device
-class PrefsStorageService implements StorageService {
-  final SharedPreferences prefs;
+  final SharedPreferences? prefs;
+  final Map<String, String> memoryData = {};
 
-  PrefsStorageService(this.prefs);
-
-  // Create storage
-  static Future<PrefsStorageService> create() async {
-    final prefs = await SharedPreferences.getInstance();
-
-    return PrefsStorageService(prefs);
+  // Create real device storage at startup.
+  static Future<StorageService> create() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    return StorageService(prefs);
   }
 
-  // Read saved data
-  @override
+  // Read a saved value.
   String? read(String key) {
-    return prefs.getString(key);
+    if (prefs != null) {
+      return prefs!.getString(key);
+    }
+    return memoryData[key];
   }
 
-  // Save data
-  @override
+  // Write a saved value.
   void write(String key, String value) {
-    unawaited(prefs.setString(key, value));
-  }
-}
-
-// Save data temporarily
-class MemoryStorageService implements StorageService {
-  final Map<String, String> data = {};
-
-  // Read data
-  @override
-  String? read(String key) {
-    return data[key];
-  }
-
-  // Save data
-  @override
-  void write(String key, String value) {
-    data[key] = value;
+    if (prefs != null) {
+      unawaited(prefs!.setString(key, value));
+    } else {
+      memoryData[key] = value;
+    }
   }
 }

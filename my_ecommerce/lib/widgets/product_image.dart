@@ -1,14 +1,9 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 import '../core/theme.dart';
 
 class ProductImage extends StatelessWidget {
-  const ProductImage({
-    super.key,
-    required this.path,
-    this.width,
-    this.height,
-  });
+  const ProductImage({super.key, required this.path, this.width, this.height});
 
   final String path;
   final double? width;

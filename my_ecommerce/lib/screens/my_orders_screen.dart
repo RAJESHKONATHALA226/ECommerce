@@ -1,9 +1,9 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
-import '../core/formatters.dart';
 import '../core/theme.dart';
 import '../models/order.dart';
-import '../state/app_scope.dart';
+import '../l10n/app_strings.dart';
+import '../state/app_state.dart';
 import '../widgets/app_card.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/screen_title.dart';
@@ -11,7 +11,9 @@ import '../widgets/status_chip.dart';
 import 'order_details_screen.dart';
 
 class MyOrdersScreen extends StatefulWidget {
-  const MyOrdersScreen({super.key});
+  const MyOrdersScreen({super.key, required this.state});
+
+  final AppState state;
 
   @override
   State<MyOrdersScreen> createState() => _MyOrdersScreenState();
@@ -20,8 +22,8 @@ class MyOrdersScreen extends StatefulWidget {
 class _MyOrdersScreenState extends State<MyOrdersScreen> {
   @override
   Widget build(BuildContext context) {
-    final state = AppScope.of(context);
-    final strings = state.strings;
+    final state = widget.state;
+    const strings = EnglishStrings();
     final orders = state.orders;
     return Scaffold(
       body: SafeArea(
@@ -60,12 +62,16 @@ class _OrderCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final strings = AppScope.of(context).strings;
-    final products = order.items
-        .map(
-          (item) => '${strings.productName(item.product)} × ${item.quantity}',
-        )
-        .join(', ');
+    const strings = EnglishStrings();
+    String products = '';
+    for (int index = 0; index < order.items.length; index++) {
+      final item = order.items[index];
+      if (index > 0) {
+        products = '$products, ';
+      }
+      products =
+          '$products${strings.productName(item.product)} × ${item.quantity}';
+    }
 
     return AppCard(
       padding: const EdgeInsets.all(14),
@@ -89,7 +95,7 @@ class _OrderCard extends StatelessWidget {
           Text(products),
           const SizedBox(height: 8),
           Text(
-            strings.totalAmount(formatRupees(order.total)),
+            strings.totalAmount(strings.formatRupees(order.total)),
             style: const TextStyle(fontWeight: FontWeight.w800),
           ),
           Text(strings.payment(strings.paymentName(order.paymentMethod))),

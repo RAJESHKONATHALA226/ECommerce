@@ -1,16 +1,10 @@
-
 import '../models/product.dart';
 
 // All product categories
 const allCategory = 'All';
 
 // Available categories
-const categoryKeys = [
-  allCategory,
-  'festival',
-  'electronics',
-  'home',
-];
+const categoryKeys = [allCategory, 'festival', 'electronics', 'home'];
 
 // Product list
 const dummyProducts = <Product>[

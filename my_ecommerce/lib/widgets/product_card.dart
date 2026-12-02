@@ -1,24 +1,23 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
-import '../core/formatters.dart';
 import '../core/theme.dart';
 import '../models/product.dart';
-import '../state/app_scope.dart';
+import '../l10n/app_strings.dart';
 import '../state/app_state.dart';
 import 'app_card.dart';
 import 'product_image.dart';
 import 'quantity_stepper.dart';
 
 class ProductCard extends StatelessWidget {
-  const ProductCard({super.key, required this.product});
+  const ProductCard({super.key, required this.product, required this.state});
 
   final Product product;
+  final AppState state;
 
   @override
   Widget build(BuildContext context) {
-    final state = AppScope.of(context);
     final quantity = state.quantityOf(product.id);
-    final strings = state.strings;
+    const strings = EnglishStrings();
 
     return AppCard(
       padding: const EdgeInsets.all(10),
@@ -34,7 +33,7 @@ class ProductCard extends StatelessWidget {
             style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
           ),
           Text(
-            formatRupees(product.price),
+            strings.formatRupees(product.price),
             style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
           ),
           const SizedBox(height: 8),

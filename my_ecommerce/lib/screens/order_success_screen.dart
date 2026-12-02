@@ -1,7 +1,7 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
-import '../state/app_scope.dart';
-import '../core/formatters.dart';
+import '../l10n/app_strings.dart';
+import '../state/app_state.dart';
 import '../core/theme.dart';
 import '../models/order.dart';
 import '../widgets/app_card.dart';
@@ -11,13 +11,18 @@ import '../widgets/primary_button.dart';
 import 'my_orders_screen.dart';
 
 class OrderSuccessScreen extends StatelessWidget {
-  const OrderSuccessScreen({super.key, required this.order});
+  const OrderSuccessScreen({
+    super.key,
+    required this.order,
+    required this.state,
+  });
 
   final Order order;
+  final AppState state;
 
   @override
   Widget build(BuildContext context) {
-    final strings = AppScope.of(context).strings;
+    const strings = EnglishStrings();
     return Scaffold(
       body: SafeArea(
         child: ListView(
@@ -58,7 +63,7 @@ class OrderSuccessScreen extends StatelessWidget {
                   const Divider(),
                   PriceRow(
                     label: strings.total,
-                    value: formatRupees(order.total),
+                    value: const EnglishStrings().formatRupees(order.total),
                     bold: true,
                   ),
                   const SizedBox(height: 6),
@@ -74,7 +79,9 @@ class OrderSuccessScreen extends StatelessWidget {
             PrimaryButton(
               label: strings.myOrders,
               onPressed: () => Navigator.of(context).pushReplacement(
-                MaterialPageRoute<void>(builder: (_) => const MyOrdersScreen()),
+                MaterialPageRoute<void>(
+                  builder: (_) => MyOrdersScreen(state: state),
+                ),
               ),
             ),
             const SizedBox(height: 12),

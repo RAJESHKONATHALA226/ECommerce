@@ -1,7 +1,7 @@
-import 'package:material_ui/material_ui.dart';
+// ignore_for_file: deprecated_member_use
+import 'package:flutter/material.dart';
 
-import '../state/app_scope.dart';
-import '../core/formatters.dart';
+import '../l10n/app_strings.dart';
 import '../core/theme.dart';
 import '../models/cart_item.dart';
 import '../models/order.dart';
@@ -13,7 +13,7 @@ class OrderDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final strings = AppScope.of(context).strings;
+    const strings = EnglishStrings();
 
     return Scaffold(
       body: SafeArea(
@@ -92,7 +92,7 @@ class OrderDetailsScreen extends StatelessWidget {
                             ),
                             const SizedBox(width: 12),
                             Text(
-                              formatRupees(order.total),
+                              const EnglishStrings().formatRupees(order.total),
                               style: const TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.w800,
@@ -118,7 +118,7 @@ class OrderDetailsScreen extends StatelessWidget {
   }
 
   Widget buildOrderItem(BuildContext context, CartItem item) {
-    final strings = AppScope.of(context).strings;
+    const strings = EnglishStrings();
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
@@ -153,7 +153,7 @@ class OrderDetailsScreen extends StatelessWidget {
                 Text(
                   strings.quantityPrice(
                     item.quantity,
-                    formatRupees(item.product.price),
+                    strings.formatRupees(item.product.price),
                   ),
                   style: const TextStyle(color: AppColors.muted, fontSize: 13),
                 ),
@@ -161,7 +161,7 @@ class OrderDetailsScreen extends StatelessWidget {
             ),
           ),
           Text(
-            formatRupees(item.lineTotal),
+            strings.formatRupees(item.lineTotal),
             style: const TextStyle(fontWeight: FontWeight.w700),
           ),
         ],

@@ -1,21 +1,23 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 import '../core/theme.dart';
+import '../l10n/app_strings.dart';
 import '../screens/cart_screen.dart';
-import '../state/app_scope.dart';
+import '../state/app_state.dart';
 
 class CartIconButton extends StatelessWidget {
-  const CartIconButton({super.key});
+  const CartIconButton({super.key, required this.state});
+
+  final AppState state;
 
   @override
   Widget build(BuildContext context) {
-    final state = AppScope.of(context);
     final count = state.cartCount;
     return IconButton(
-      tooltip: state.strings.cart,
-      onPressed: () => Navigator.of(context).push(
-        MaterialPageRoute<void>(builder: (_) => const CartScreen()),
-      ),
+      tooltip: const EnglishStrings().cart,
+      onPressed: () => Navigator.of(
+        context,
+      ).push(MaterialPageRoute<void>(builder: (_) => CartScreen(state: state))),
       icon: Badge(
         isLabelVisible: count > 0,
         backgroundColor: AppColors.blue,

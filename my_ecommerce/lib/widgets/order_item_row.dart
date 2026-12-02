@@ -1,7 +1,6 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
-import '../state/app_scope.dart';
-import '../core/formatters.dart';
+import '../l10n/app_strings.dart';
 import '../core/theme.dart';
 import '../models/cart_item.dart';
 import 'product_image.dart';
@@ -13,7 +12,7 @@ class OrderItemRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final strings = AppScope.of(context).strings;
+    const strings = EnglishStrings();
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
@@ -31,7 +30,7 @@ class OrderItemRow extends StatelessWidget {
                 Text(
                   strings.quantityPrice(
                     item.quantity,
-                    formatRupees(item.product.price),
+                    strings.formatRupees(item.product.price),
                   ),
                   style: const TextStyle(color: AppColors.muted, fontSize: 13),
                 ),
@@ -39,7 +38,7 @@ class OrderItemRow extends StatelessWidget {
             ),
           ),
           Text(
-            formatRupees(item.lineTotal),
+            strings.formatRupees(item.lineTotal),
             style: const TextStyle(fontWeight: FontWeight.w700),
           ),
         ],

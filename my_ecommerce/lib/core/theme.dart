@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
 class AppColors {
   static const skyBlue = Color(0xFF87CEEB);
@@ -12,37 +12,38 @@ class AppColors {
 }
 
 ThemeData buildAppTheme() {
-  final scheme = ColorScheme.fromSeed(
-    seedColor: AppColors.blue,
-    primary: AppColors.blue,
-    onPrimary: AppColors.white,
-    secondary: AppColors.yellow,
-    onSecondary: AppColors.blue,
-    surface: AppColors.white,
-    onSurface: AppColors.text,
-    error: AppColors.blue,
-    onError: AppColors.white,
-  ).copyWith(
-    primaryContainer: AppColors.paleSkyBlue,
-    onPrimaryContainer: AppColors.blue,
-    secondaryContainer: AppColors.paleYellow,
-    onSecondaryContainer: AppColors.blue,
-    tertiary: AppColors.skyBlue,
-    onTertiary: AppColors.blue,
-    tertiaryContainer: AppColors.paleSkyBlue,
-    onTertiaryContainer: AppColors.blue,
-    errorContainer: AppColors.paleSkyBlue,
-    onErrorContainer: AppColors.blue,
-    onSurfaceVariant: AppColors.muted,
-    outline: AppColors.skyBlue,
-    outlineVariant: AppColors.paleSkyBlue,
-    shadow: AppColors.blue,
-    scrim: AppColors.blue,
-    inverseSurface: AppColors.blue,
-    onInverseSurface: AppColors.white,
-    inversePrimary: AppColors.skyBlue,
-    surfaceTint: AppColors.blue,
-  );
+  final scheme =
+      ColorScheme.fromSeed(
+        seedColor: AppColors.blue,
+        primary: AppColors.blue,
+        onPrimary: AppColors.white,
+        secondary: AppColors.yellow,
+        onSecondary: AppColors.blue,
+        surface: AppColors.white,
+        onSurface: AppColors.text,
+        error: AppColors.blue,
+        onError: AppColors.white,
+      ).copyWith(
+        primaryContainer: AppColors.paleSkyBlue,
+        onPrimaryContainer: AppColors.blue,
+        secondaryContainer: AppColors.paleYellow,
+        onSecondaryContainer: AppColors.blue,
+        tertiary: AppColors.skyBlue,
+        onTertiary: AppColors.blue,
+        tertiaryContainer: AppColors.paleSkyBlue,
+        onTertiaryContainer: AppColors.blue,
+        errorContainer: AppColors.paleSkyBlue,
+        onErrorContainer: AppColors.blue,
+        onSurfaceVariant: AppColors.muted,
+        outline: AppColors.skyBlue,
+        outlineVariant: AppColors.paleSkyBlue,
+        shadow: AppColors.blue,
+        scrim: AppColors.blue,
+        inverseSurface: AppColors.blue,
+        onInverseSurface: AppColors.white,
+        inversePrimary: AppColors.skyBlue,
+        surfaceTint: AppColors.blue,
+      );
   return ThemeData(
     useMaterial3: true,
     colorScheme: scheme,

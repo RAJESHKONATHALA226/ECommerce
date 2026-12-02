@@ -1,22 +1,25 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
-import '../state/app_scope.dart';
+import '../l10n/app_strings.dart';
 import '../core/theme.dart';
 import '../data/products.dart';
 import '../widgets/app_drawer.dart';
 import '../widgets/cart_icon_button.dart';
 import '../widgets/product_card.dart';
+import '../state/app_state.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({super.key, required this.state});
+
+  final AppState state;
 
   @override
   Widget build(BuildContext context) {
-    final strings = AppScope.of(context).strings;
+    const strings = EnglishStrings();
     final extraHeight = MediaQuery.textScalerOf(context).scale(60) - 60;
 
     return Scaffold(
-      drawer: const AppDrawer(),
+      drawer: AppDrawer(state: state),
       body: SafeArea(
         child: Column(
           children: [
@@ -49,7 +52,7 @@ class HomeScreen extends StatelessWidget {
                       style: const TextStyle(fontWeight: FontWeight.w800),
                     ),
                   ),
-                  const CartIconButton(),
+                  CartIconButton(state: state),
                 ],
               ),
             ),
@@ -66,6 +69,7 @@ class HomeScreen extends StatelessWidget {
                 itemBuilder: (_, index) => ProductCard(
                   key: ValueKey(dummyProducts[index].id),
                   product: dummyProducts[index],
+                  state: state,
                 ),
               ),
             ),

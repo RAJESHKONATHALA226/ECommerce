@@ -1,9 +1,8 @@
 import 'dart:async';
 
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 
-import '../core/formatters.dart';
-import '../state/app_scope.dart';
+import '../l10n/app_strings.dart';
 
 class UpiPaymentDialog extends StatefulWidget {
   const UpiPaymentDialog({super.key, required this.amount});
@@ -39,7 +38,7 @@ class _UpiPaymentDialogState extends State<UpiPaymentDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final strings = AppScope.of(context).strings;
+    const strings = EnglishStrings();
     return PopScope(
       canPop: !_processing,
       child: AlertDialog(
@@ -74,8 +73,8 @@ class _UpiPaymentDialogState extends State<UpiPaymentDialog> {
                       ),
                       validator: (value) =>
                           _upiPattern.hasMatch(value?.trim() ?? '')
-                              ? null
-                              : strings.invalidUpi,
+                          ? null
+                          : strings.invalidUpi,
                       onFieldSubmitted: (_) => _pay(),
                     ),
                   ],
@@ -90,7 +89,7 @@ class _UpiPaymentDialogState extends State<UpiPaymentDialog> {
                 ),
                 FilledButton(
                   onPressed: _pay,
-                  child: Text(strings.pay(formatRupees(widget.amount))),
+                  child: Text(strings.pay(strings.formatRupees(widget.amount))),
                 ),
               ],
       ),
